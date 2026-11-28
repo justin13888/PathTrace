@@ -31,8 +31,9 @@ Every commit message follows Conventional Commits with a type and a scope from t
 `main` accepts changes only through pull requests merged as merge commits; squash and rebase merges, force pushes and branch deletion are disabled by repository settings.
 
 ### REQ-REPO-005: Pinned tooling
-- status: met
+- status: dropped
 - spec: new
+- adr: 0016
 - evidence: EXP-0007-r8
 
 Every development tool (Rust toolchain, hk, convco, nextest, cargo-deny, typos, taplo, actionlint, shellcheck, Python) is pinned in `mise.toml` and used through mise locally and in CI.
@@ -73,3 +74,10 @@ Tagged releases publish static (musl) `pathtrace` binaries for x86_64 and aarch6
 - adr: 0014
 
 Tagged releases also publish a `pathtrace` binary for aarch64 macOS (`aarch64-apple-darwin`), built and tested in CI on macOS, with its SHA-256 checksum in the same checksum file as the Linux binaries.
+
+### REQ-REPO-011: Pinned tooling, Rust on latest stable
+- status: planned
+- spec: new
+- adr: 0016
+
+Every development tool other than the Rust toolchain (hk, convco, nextest, cargo-deny, typos, taplo, actionlint, shellcheck, Python, cargo-fuzz) is pinned in `mise.toml`, locked in `mise.lock` and used through mise locally and in CI. The Rust toolchain is `channel = "stable"` in `rust-toolchain.toml`, installed by rustup locally and in CI; `rust-version` in `Cargo.toml` is its declared floor.
