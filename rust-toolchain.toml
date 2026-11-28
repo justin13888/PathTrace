@@ -1,6 +1,8 @@
-# The pinned stable toolchain is the MSRV. Nightly is used only for cargo-fuzz (see mise.toml).
+# Floats on the latest stable release (ADR 0016): a new Rust release is picked up with no bump,
+# and anything it breaks is fixed in-repo. `rust-version` in Cargo.toml is only the floor.
+# Nightly is used only for cargo-fuzz (`cargo +nightly`, see mise.toml).
 [toolchain]
-channel = "1.99.0"
+channel = "stable"
 components = ["rustfmt", "clippy"]
 # Release binaries are static musl builds (release.yml); CI also checks this target on every PR.
 targets = ["x86_64-unknown-linux-musl", "aarch64-unknown-linux-musl"]
