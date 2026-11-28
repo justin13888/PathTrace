@@ -34,7 +34,7 @@ Agent rulebook for PathTrace. Dense by design. CLAUDE.md is a symlink to this fi
 - Measurement crates forbid: tokio, async-std, smol, quinn, hyper, h2, any packet-batching layer, shelling out to ip/tc/ethtool/nft. Enforced by deny.toml bans where possible.
 - New dependency: justify in PR description; check license is in deny.toml allowlist (Apache-2.0 compatible).
 
-## Commands (all tools pinned in mise.toml; run `mise install` first)
+## Commands (all tools pinned in mise.toml, Rust from rust-toolchain.toml via rustup; run `mise install` first)
 - `mise run check`: fmt check, clippy -D warnings, typos, taplo, actionlint, shellcheck.
 - `mise run test`: cargo nextest (unit + integration not needing namespaces).
 - `mise run test-netns`: integration tests inside unprivileged user+net namespaces (needs `unshare -Urn` to work; on Ubuntu set `kernel.apparmor_restrict_unprivileged_userns=0`). A skip is a failure in CI.

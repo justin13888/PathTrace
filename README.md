@@ -65,7 +65,7 @@ The PTF specification is [docs/design/ptf-format.md](docs/design/ptf-format.md).
 ## Development
 
 ```sh
-mise install        # pinned toolchain and tools
+mise install        # pinned tools (rustup installs Rust from rust-toolchain.toml)
 hk install          # git hooks (pre-commit, commit-msg)
 mise run check      # format, lint, spelling, deny
 mise run test       # tests

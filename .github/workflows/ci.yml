@@ -11,8 +11,6 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   MISE_LOCKED: "1"
-  MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
-  MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
 jobs:
   lint:
     runs-on: ubuntu-24.04
@@ -88,9 +86,6 @@ jobs:
   # macOS has no network namespaces, so only the host build, lint and unit tests run here.
   test-macos:
     runs-on: macos-15
-    env:
-      MISE_RUSTUP_HOME: /Users/runner/.local/share/mise/rustup
-      MISE_CARGO_HOME: /Users/runner/.local/share/mise/cargo
     steps:
       - uses: actions/checkout@v7
       # rust-toolchain.toml names `stable`; a bare install fetches its latest release (ADR 0016).

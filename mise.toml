@@ -1,7 +1,7 @@
-# All development tools are pinned here (REQ-REPO-005). Versions are locked in mise.lock;
-# bump with `mise lock --bump <tool>`. Keep `rust` in sync with rust-toolchain.toml.
+# All development tools are pinned here (REQ-REPO-011). Versions are locked in mise.lock;
+# bump with `mise lock --bump <tool>`. Rust is not a mise tool: rustup installs the latest
+# stable named by rust-toolchain.toml (ADR 0016).
 [tools]
-rust = { version = "1.99.0", components = "rustfmt,clippy", profile = "minimal" }
 hk = "2.5.0"
 "github:convco/convco" = "0.7.2"
 "aqua:nextest-rs/nextest/cargo-nextest" = "0.9.148"

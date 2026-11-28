@@ -8,8 +8,6 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   MISE_LOCKED: "1"
-  MISE_RUSTUP_HOME: /home/runner/.local/share/mise/rustup
-  MISE_CARGO_HOME: /home/runner/.local/share/mise/cargo
 jobs:
   # A release must not ship with stale or pending evidence (REQ-REPO-001).
   audit:
@@ -35,11 +33,7 @@ jobs:
           # macOS runs the initiator roles only (ADR 0014): no systemd unit in this archive.
           - runner: macos-15
             target: aarch64-apple-darwin
-            home: /Users/runner
     runs-on: ${{ matrix.runner }}
-    env:
-      MISE_RUSTUP_HOME: ${{ matrix.home || '/home/runner' }}/.local/share/mise/rustup
-      MISE_CARGO_HOME: ${{ matrix.home || '/home/runner' }}/.local/share/mise/cargo
     steps:
       - uses: actions/checkout@v7
         with:
