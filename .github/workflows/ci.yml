@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # rust-toolchain.toml names `stable`; a bare install fetches its latest release (ADR 0016).
+      - run: rustup toolchain install
       - uses: jdx/mise-action@v5
       - uses: Swatinem/rust-cache@v2
         with:
@@ -49,6 +51,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # rust-toolchain.toml names `stable`; a bare install fetches its latest release (ADR 0016).
+      - run: rustup toolchain install
       - uses: jdx/mise-action@v5
       - uses: Swatinem/rust-cache@v2
         with:
@@ -64,6 +68,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
+      # rust-toolchain.toml names `stable`; a bare install fetches its latest release (ADR 0016).
+      - run: rustup toolchain install
       - uses: jdx/mise-action@v5
       - name: Allow unprivileged user namespaces (Ubuntu 24.04 AppArmor)
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -87,6 +93,8 @@ jobs:
       MISE_CARGO_HOME: /Users/runner/.local/share/mise/cargo
     steps:
       - uses: actions/checkout@v7
+      # rust-toolchain.toml names `stable`; a bare install fetches its latest release (ADR 0016).
+      - run: rustup toolchain install
       - uses: jdx/mise-action@v5
       - uses: Swatinem/rust-cache@v2
         with:
